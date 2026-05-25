@@ -1,10 +1,262 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f8f7f4;
+  --text: #1c1c1a;
+  --muted: #6e6e6a;
+  --faint: #d8d7d2;
+  --surface: #ffffff;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Kaku Gothic Pro", "ヒラギノ角ゴ ProN W3", "ヒラギノ角ゴ Pro W3", "Meiryo", sans-serif;
+  font-weight: 300;
+  line-height: 1.9;
+  min-height: 100vh;
+}
+
 a {
-  text-decoration: none;
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 }
-button {
-  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-}
+
 *:focus {
   outline: none;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ── HEADER ── */
+header {
+  padding: 6rem 0 4rem;
+  border-bottom: 0.5px solid var(--faint);
+}
+
+.name-ja {
+  font-size: clamp(2.4rem, 7vw, 3.8rem);
+  font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  line-height: 1.1;
+  margin-bottom: 0.6rem;
+}
+
+.name-en {
+  font-size: 1rem;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ── SECTION ── */
+.section {
+  padding: 3.5rem 0;
+  border-bottom: 0.5px solid var(--faint);
+}
+
+.section:last-of-type {
+  border-bottom: none;
+}
+
+.section-label {
+  font-size: 0.88rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.6rem;
+}
+
+/* ── 業務 ── */
+.gyomu-text {
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 2;
+  color: var(--text);
+  margin-bottom: 0.6rem;
+}
+
+.gyomu-text:last-child { margin-bottom: 0; }
+
+/* ── 経歴 ── */
+.career-list {
+  list-style: none;
+}
+
+.career-item {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding: 1rem 0;
+  border-bottom: 0.5px solid var(--faint);
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.career-item:last-child { border-bottom: none; }
+
+/* ── 主なスタートアップ ── */
+.companies {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+.company-tag {
+  font-size: 0.82rem;
+  padding: 0.6rem 0.85rem;
+  border: 0.5px solid var(--faint);
+  color: var(--text);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-align: center;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.company-tag:hover {
+  border-color: var(--muted);
+  color: var(--muted);
+}
+
+/* ── 特徴 ── */
+.features-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.features-item {
+  padding: 0.6rem 0;
+  font-size: 0.9rem;
+  line-height: 1.9;
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  color: var(--text);
+}
+
+.features-item::before {
+  content: "—";
+  color: var(--faint);
+  flex-shrink: 0;
+  font-size: 0.8rem;
+}
+
+/* ── 連絡先 ── */
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.contact-row {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  font-size: 0.92rem;
+}
+
+.contact-key {
+  color: var(--muted);
+  min-width: 4rem;
+  flex-shrink: 0;
+}
+
+.email-link {
+  font-size: 0.95rem;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: color 0.15s;
+}
+
+.email-link:hover {
+  color: var(--muted);
+}
+
+/* ── FOOTER ── */
+footer {
+  padding: 2.5rem 0 4rem;
+}
+
+.footer-copy {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--faint);
+  text-transform: uppercase;
+}
+
+@media (max-width: 540px) {
+  .page {
+    padding: 0 1.25rem;
+  }
+
+  header {
+    padding: 3rem 0 2.5rem;
+  }
+
+  .name-en {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+  }
+
+  .section {
+    padding: 2.2rem 0;
+  }
+
+  .section-label {
+    font-size: 0.78rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .gyomu-text {
+    font-size: 0.88rem;
+  }
+
+  .career-item {
+    font-size: 0.88rem;
+  }
+
+  .companies {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .company-tag {
+    font-size: 0.78rem;
+    padding: 0.55rem 0.5rem;
+  }
+
+  .features-item {
+    font-size: 0.88rem;
+    gap: 0.75rem;
+  }
+
+  .contact-row {
+    flex-direction: column;
+    gap: 0.2rem;
+    font-size: 0.88rem;
+  }
+
+  .contact-key {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .email-link {
+    font-size: 0.88rem;
+    word-break: break-all;
+  }
+
+  footer {
+    padding: 2rem 0 3rem;
+  }
 }
